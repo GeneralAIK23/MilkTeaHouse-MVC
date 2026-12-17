@@ -60,7 +60,7 @@ MilkTeaHouse-MVC/
 
 ## 5. Tải source và chuẩn bị project
 
-**5.1. Clone repository** (repository Private yêu cầu được cấp quyền):
+**5.1. Clone repository**:
 
 ```powershell
 git clone https://github.com/GeneralAIK23/MilkTeaHouse-MVC.git
@@ -146,16 +146,11 @@ Sửa giá/tên sản phẩm trong SQL Server sẽ phản ánh khi trang web tru
 
 ### 6.4. Khôi phục database trên máy khác
 
-**Tại thời điểm tạo README này, repository chưa được xác nhận có một SQL script đầy đủ để tái tạo toàn bộ database.** Các chức năng được bổ sung theo từng đợt nên không thể coi riêng một file migration/add-on là đủ tạo database sạch.
+Bản bàn giao này đã có script `database/MilkTeaShopMVC_schema.sql` được chuyển sang cú pháp T-SQL phổ thông, không gắn với thư mục DATA hay compatibility level 170 của SQL Server 2025.
 
-Người bàn giao dự án cần cung cấp một trong hai cách:
+Mở file SQL trong SSMS bằng Ctrl+O, nhấn F5 chạy toàn bộ file, rồi Refresh Databases. Script tạo database, 16 bảng và dữ liệu mẫu từ source; nếu database đã có bảng, script dừng không ghi đè. Cần cấu hình đúng tên instance trong Web.config.
 
-- **Ưu tiên:** `database/MilkTeaShopMVC_schema.sql` tạo **toàn bộ bảng, khóa, chỉ mục, ràng buộc** của phiên bản đang chạy. Có thể kèm `database/MilkTeaShopMVC_demo_data.sql` chỉ chứa **dữ liệu thử nghiệm đã ẩn danh**.
-- **Hoặc:** Bản sao lưu `MilkTeaShopMVC.bak` được chuyển **riêng tư** cho giảng viên sau khi xóa dữ liệu cá nhân/mật khẩu/khóa không cần thiết. Không commit backup thực tế lên GitHub.
-
-Trên máy giảng viên, mở SSMS và chạy SQL script tương ứng theo thứ tự schema rồi dữ liệu mẫu; nếu dùng `.bak` thì chọn **Databases → Restore Database**. Xem hướng dẫn xuất chi tiết tại [`database/README.md`](database/README.md).
-
-**Quan trọng:** File `Global.asax.cs` của phiên bản source được kiểm tra đang đặt `Database.SetInitializer<MilkTeaDb>(null)`, nghĩa là EF **không tự tạo hoặc cập nhật bảng SQL** khi khởi động. Không bỏ qua bước chuẩn bị database.
+Xem [README_HUONG_DAN.md](README_HUONG_DAN.md) để biết chi tiết. EF initializer đang bị tắt, do đó cần chạy file SQL trước khi mở website.
 
 ### 6.5. Kiểm tra database sau khi khôi phục
 
